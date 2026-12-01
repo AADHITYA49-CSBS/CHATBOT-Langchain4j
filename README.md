@@ -1,14 +1,21 @@
-﻿# Dj Assistant
+# AI Chatbot
 
-A simple Angular chat interface backed by Spring Boot, LangChain4j, and Gemini.
+A full-stack Gemini chat app with an Angular frontend and Spring Boot backend using LangChain4j.
+
+## Technology
+
+- Frontend: Angular 18, TypeScript, and SCSS
+- Backend: Java 21 and Spring Boot 4
+- AI framework: LangChain4j
+- AI model: Google Gemini
 
 ## Run locally
 
-1. Copy `.env.example` to `.env` and add your Gemini API key.
-2. Start the backend from the project root with `./mvnw spring-boot:run` (Windows: `mvnw.cmd spring-boot:run`).
-3. Start the frontend from `frontend/langchain4j-chatbot` with `npm install` and `npm start`.
+1. Copy `.env.example` to `.env` and set `GEMINI_API_KEY`.
+2. Start the backend from the repository root with `mvnw.cmd spring-boot:run` (Windows) or `./mvnw spring-boot:run` (macOS/Linux).
+3. In `frontend/langchain4j-chatbot`, run `npm install` and `npm start`.
 4. Open `http://localhost:4200`.
 
-## Deploy
+## Public deployment
 
-Deploy this repository as a Render Blueprint using `render.yaml`, then provide `GEMINI_API_KEY` when prompted. The Blueprint builds the Angular frontend into the Spring Boot service and serves the complete app from one public URL.
+Create a Render Blueprint from this repository using `render.yaml`. Provide `GEMINI_API_KEY` as a secret when prompted. The Docker build packages the Angular frontend into the Spring Boot service, so both are available at one public URL.
