@@ -1,0 +1,10 @@
+﻿# Build output
+**/target/
+**/dist/
+**/node_modules/
+**/.angular/
+
+# Local secrets and environment files
+.env
+.env.*
+!.env.example

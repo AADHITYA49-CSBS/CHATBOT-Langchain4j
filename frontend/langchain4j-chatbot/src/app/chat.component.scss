@@ -1,0 +1,104 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  color: #17212b;
+  font-family: Inter, "Segoe UI", sans-serif;
+}
+
+.chat-app {
+  min-height: 100vh;
+  background: #f7f9fb;
+}
+
+.topbar {
+  height: 68px;
+  padding: 0 clamp(16px, 5vw, 64px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  border-bottom: 1px solid #e7ebef;
+}
+
+.brand,
+.header-actions,
+.message-row {
+  display: flex;
+  align-items: center;
+}
+
+.brand { gap: 11px; }
+.brand h1 { margin: 0; font-size: 15px; font-weight: 650; letter-spacing: -.01em; }
+.brand p { margin: 3px 0 0; color: #7b8792; font-size: 12px; }
+.header-actions { gap: 8px; }
+
+.button {
+  min-height: 36px;
+  padding: 0 13px;
+  border: 1px solid #e1e6ea;
+  border-radius: 8px;
+  background: white;
+  color: #34424e;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 550;
+  cursor: pointer;
+}
+.button:hover { background: #f6f8fa; }
+.button-primary { border-color: #087f8c; background: #087f8c; color: white; }
+.button-primary:hover { background: #066c77; }
+
+.avatar {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid #dce9e9;
+  border-radius: 50%;
+  background: #e9f5f4;
+  color: #087f8c;
+  font-weight: 650;
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.avatar-large { width: 38px; height: 38px; }
+.avatar-small { width: 30px; height: 30px; align-self: flex-end; }
+.avatar-empty { width: 52px; height: 52px; }
+
+.conversation {
+  width: min(100% - 32px, 760px);
+  min-height: calc(100vh - 68px);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+.conversation-title { padding: 22px 0 10px; }
+.conversation-title h2 { margin: 0; color: #34424e; font-size: 13px; font-weight: 600; }
+.message-list { flex: 1; padding: 16px 0 24px; }
+.empty-state { min-height: min(56vh, 460px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+.empty-state h3 { margin: 0; font-size: 20px; font-weight: 550; letter-spacing: -.025em; }
+.message-row { align-items: flex-end; gap: 10px; margin: 22px 0; }
+.user-row { justify-content: flex-end; }
+.message-content { max-width: min(78%, 590px); }
+.message-meta { display: flex; align-items: center; gap: 8px; margin: 0 0 6px 2px; color: #62717d; font-size: 11px; font-weight: 600; }
+.message-meta time { color: #9aa4ad; font-size: 10px; font-weight: 400; }
+.message-bubble { padding: 11px 14px; border: 1px solid #e4e9ec; border-radius: 4px 14px 14px 14px; background: #fff; color: #27343e; font-size: 13px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.user-bubble { border-color: #087f8c; border-radius: 14px 4px 14px 14px; background: #087f8c; color: white; }
+.error-bubble { border-color: #f2caca; background: #fff7f7; color: #9a3030; }
+.loading-message { color: #71808a; }
+
+.composer { position: sticky; bottom: 16px; display: flex; align-items: flex-end; gap: 10px; margin: 12px 0 20px; padding: 10px; border: 1px solid #dfe5e9; border-radius: 12px; background: white; box-shadow: 0 4px 18px rgb(24 39 50 / 6%); }
+.composer:focus-within { border-color: #8abfc2; box-shadow: 0 0 0 3px rgb(8 127 140 / 9%); }
+.composer textarea { width: 100%; max-height: 144px; min-height: 25px; resize: none; border: 0; outline: 0; background: transparent; color: #27343e; font: inherit; font-size: 13px; line-height: 1.6; }
+.composer textarea::placeholder { color: #98a3ab; }
+.send-button { min-height: 34px; padding: 0 14px; border: 0; border-radius: 8px; background: #087f8c; color: white; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+.send-button:hover:not(:disabled) { background: #066c77; }
+.send-button:disabled { background: #bdcdce; cursor: not-allowed; }
+.toast { position: fixed; bottom: 24px; left: 50%; z-index: 2; padding: 10px 14px; transform: translate(-50%, 12px); border-radius: 8px; background: #25343b; color: white; font-size: 12px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
+.toast-visible { transform: translate(-50%, 0); opacity: 1; }
+
+@media (max-width: 520px) {
+  .topbar { height: 60px; padding: 0 14px; }
+  .conversation { width: calc(100% - 28px); min-height: calc(100vh - 60px); }
+  .button { min-height: 34px; padding: 0 9px; font-size: 11px; }
+  .message-content { max-width: 86%; }
+}

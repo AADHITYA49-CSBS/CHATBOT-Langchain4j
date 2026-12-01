@@ -1,0 +1,10 @@
+spring.application.name: AiChatbot
+spring.config.import: optional:file:.env[.properties]
+
+server.port: 8080
+langchain4j:
+  google-ai-gemini:
+    chat-model:
+      api-key: ${GEMINI_API_KEY}
+      model-name: gemini-3.1-flash-lite
+      log-requests-and-responses: true

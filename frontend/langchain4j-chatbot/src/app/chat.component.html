@@ -1,0 +1,73 @@
+<main class="chat-app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="avatar avatar-large">
+        <img *ngIf="!mascotFallback" [src]="mascotUrl" (error)="mascotFallback = true" alt="Dj" />
+        <span *ngIf="mascotFallback" aria-hidden="true">D</span>
+      </div>
+      <div>
+        <h1>Dj Assistant</h1>
+        <p>AI assistant</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="button button-quiet" (click)="exportNotes()">Export chat</button>
+      <button type="button" class="button button-primary" (click)="startNewChat()">New chat</button>
+    </div>
+  </header>
+
+  <section class="conversation" aria-label="Chat conversation">
+    <div class="conversation-title">
+      <h2>{{ activeConversation.title }}</h2>
+    </div>
+
+    <div class="message-list" aria-live="polite">
+      <div *ngIf="messages.length === 0" class="empty-state">
+        <div class="avatar avatar-empty">
+          <img *ngIf="!mascotFallback" [src]="mascotUrl" (error)="mascotFallback = true" alt="Dj" />
+          <span *ngIf="mascotFallback" aria-hidden="true">D</span>
+        </div>
+        <h3>How can I help?</h3>
+      </div>
+
+      <article *ngFor="let msg of messages" class="message-row" [class.user-row]="msg.sender === 'user'">
+        <div *ngIf="msg.sender === 'bot'" class="avatar avatar-small">
+          <img *ngIf="!mascotFallback" [src]="mascotUrl" (error)="mascotFallback = true" alt="Dj" />
+          <span *ngIf="mascotFallback" aria-hidden="true">D</span>
+        </div>
+        <div class="message-content">
+          <div class="message-meta">{{ msg.sender === 'user' ? 'You' : 'Dj' }} <time>{{ msg.timestamp }}</time></div>
+          <div class="message-bubble" [class.user-bubble]="msg.sender === 'user'" [class.error-bubble]="msg.isError">{{ msg.message }}</div>
+        </div>
+      </article>
+
+      <div *ngIf="isLoading" class="message-row">
+        <div class="avatar avatar-small">
+          <img *ngIf="!mascotFallback" [src]="mascotUrl" (error)="mascotFallback = true" alt="Dj" />
+          <span *ngIf="mascotFallback" aria-hidden="true">D</span>
+        </div>
+        <div class="message-content">
+          <div class="message-meta">Dj</div>
+          <div class="message-bubble loading-message">Thinking…</div>
+        </div>
+      </div>
+    </div>
+
+    <form class="composer" (ngSubmit)="send()">
+      <textarea
+        #chatInputRef
+        [(ngModel)]="newMessage"
+        name="newMessage"
+        (input)="autoResizeTextarea()"
+        (keydown)="onKeyDown($event)"
+        [disabled]="isLoading"
+        placeholder="Message Dj…"
+        rows="1"
+        aria-label="Message Dj"
+      ></textarea>
+      <button type="submit" class="send-button" [disabled]="!newMessage.trim() || isLoading" aria-label="Send message">Send</button>
+    </form>
+  </section>
+
+  <div class="toast" [class.toast-visible]="toastVisible" role="status">{{ toastText }}</div>
+</main>
