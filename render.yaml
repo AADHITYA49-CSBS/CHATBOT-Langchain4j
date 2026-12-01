@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: chatbot-langchain4j
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false

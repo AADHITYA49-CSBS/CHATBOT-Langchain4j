@@ -20,7 +20,7 @@ export interface ChatResponse {
 })
 export class ChatService {
 
-  private apiUrl = 'http://localhost:8080/api/ai-spport';
+  private apiUrl = '/api/ai-spport';
 
   constructor(private http: HttpClient) { }
 
